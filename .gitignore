@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+server/uploads
+server/.data
+*.log
+coverage
+playwright-report
+test-results
+.test-uploads

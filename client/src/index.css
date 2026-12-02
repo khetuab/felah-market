@@ -1,0 +1,29 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/noto-sans-ethiopic/400.css';
+@import '@fontsource/noto-sans-ethiopic/600.css';
+@import '@fontsource/noto-sans-ethiopic/700.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-cream text-ink antialiased; padding-bottom: env(safe-area-inset-bottom); }
+  html[lang='am'] body { line-height: 1.6; }
+  :focus-visible { outline: 2px solid #19376d; outline-offset: 2px; }
+  button, a, input, select, textarea { touch-action: manipulation; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800; }
+  .btn-accent { @apply bg-accent text-ink hover:brightness-95; }
+  .btn-outline { @apply border border-brand-200 bg-white text-brand-700 hover:bg-brand-50; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .btn-ghost { @apply text-brand-700 hover:bg-brand-50; }
+  .card { @apply rounded-2xl bg-white shadow-card; }
+  .input { @apply min-h-[44px] w-full rounded-xl border border-cream-200 bg-white px-3 text-base text-ink placeholder:text-ink-soft/60 focus:border-brand-500; }
+  .label { @apply mb-1 block text-sm font-semibold text-ink; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+}
